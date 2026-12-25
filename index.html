@@ -23,6 +23,10 @@
                 <li><a href="#certifications">Certifications</a></li>
                 <li><a href="#education">Education</a></li>
             </ul>
+            <button class="theme-toggle" id="themeToggle"
+                type="button" aria-pressed="false">
+                🌙 Dark Mode
+            </button>
         </div>
     </nav>
 
@@ -220,5 +224,44 @@
         <p>Mokshith Ippili</p>
         <p><a href="mailto:mokshith.cys@gmail.com">mokshith.cys@gmail.com</a></p>
     </footer>
+    <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const html = document.documentElement;
+
+    // Load previously selected theme
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+        html.setAttribute("data-theme", "dark");
+    }
+
+    // Update button appearance
+    function updateButton() {
+        const isDark = html.getAttribute("data-theme") === "dark";
+
+        themeToggle.textContent = isDark
+            ? "☀️ Light Mode"
+            : "🌙 Dark Mode";
+
+        themeToggle.setAttribute("aria-pressed", isDark);
+    }
+
+    updateButton();
+
+    // Toggle between light and dark themes
+    themeToggle.addEventListener("click", () => {
+        const isDark = html.getAttribute("data-theme") === "dark";
+
+        if (isDark) {
+            html.removeAttribute("data-theme");
+            localStorage.setItem("theme", "light");
+        } else {
+            html.setAttribute("data-theme", "dark");
+            localStorage.setItem("theme", "dark");
+        }
+
+        updateButton();
+    });
+    </script>
 </body>
 </html>
