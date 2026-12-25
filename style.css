@@ -329,3 +329,57 @@ h3 {
     .skill-list > div { grid-template-columns: 1fr; gap: 0.4rem; }
     .nav-container { padding: 0.7rem 1.25rem; }
 }
+
+/* Dark Mode */
+html[data-theme="dark"] {
+    --paper: #101827;
+    --surface: #1A2638;
+    --ink: #E8EEF8;
+    --steel: #A5B3C9;
+    --line: #344258;
+    --signal: #8EAEFF;
+    --signal-soft: #263B60;
+    --amber: #F0A93A;
+}
+
+/* Dark navigation */
+html[data-theme="dark"] .navbar {
+    background: rgba(16, 24, 39, 0.94);
+}
+
+/* Dark skill chips */
+html[data-theme="dark"] .chip {
+    background: var(--signal-soft);
+    color: #C3D5FF;
+}
+
+/* Dark project tags */
+html[data-theme="dark"] .tags li {
+    background: var(--surface);
+    color: var(--steel);
+    border-color: var(--line);
+}
+
+/* Dark certification cards */
+html[data-theme="dark"] .cert {
+    background: var(--surface);
+    border-color: var(--line);
+}
+
+/* Dark theme toggle button */
+.theme-toggle {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.45rem 0.9rem;
+    font-family: var(--body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.theme-toggle:hover {
+    background: var(--signal-soft);
+}
