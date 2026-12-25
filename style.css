@@ -383,3 +383,12 @@ html[data-theme="dark"] .cert {
 .theme-toggle:hover {
     background: var(--signal-soft);
 }
+/* Fix Hero section in Dark Mode */
+html[data-theme="dark"] .hero {
+    background: #13203A;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .hero-role {
+    color: #C6D2E8;
+}
